@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { SiteHeader } from '@/components/SiteHeader'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -43,8 +44,8 @@ export function DestinationCatalogPage({ destinationSlug }: { destinationSlug?: 
   const selectClass = 'mt-1 h-11 w-full rounded-sm border border-[#d8d9d1] bg-white px-3 text-sm text-[#202923] focus-visible:outline-2 focus-visible:outline-[#316c5b]'
 
   return <div className="min-h-screen bg-[#f8f6ef] text-[#202923]">
-    <div className="bg-[#173d34] px-5 py-2 text-[11px] uppercase tracking-wider text-white"><div className="mx-auto flex max-w-7xl justify-between"><span>Thoughtful journeys. Personal service.</span><a href="tel:+918886604660">+91 88866 04660</a></div></div>
-    <header className="sticky top-0 z-20 border-b border-[#173d34]/10 bg-[#f8f6ef]/95 backdrop-blur"><nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4"><Link to="/" className="font-serif text-xl text-[#173d34]">ZAANYAN <span className="text-xs tracking-widest">TRAVELS</span></Link><div className="flex gap-4 text-sm"><Link to="/">Home</Link><Link to="/destinations" search={{ dest: 'all' }} className="font-semibold text-[#316c5b]">Destinations</Link><Link to="/tours">Tours</Link><a href="mailto:info@zaanyantravels.com">Talk to us</a></div></nav></header>
+
+    <SiteHeader />
 
     <main id="main">
       {selectedDestination ? <>

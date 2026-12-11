@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SiteHeader } from '@/components/SiteHeader'
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -11,8 +12,8 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
   const plan = (tour.sampleItineraries?.[days] ?? []) as TourDay[]
   const gallery = tour.gallery ?? [tour.image]
   return <div className="min-h-screen bg-[#f8f6ef] text-[#202923]">
-    <div className="bg-[#173d34] px-5 py-2 text-[11px] uppercase tracking-wider text-white"><div className="mx-auto flex max-w-7xl justify-between"><span>Thoughtful journeys. Personal service.</span><a href="tel:+918886604660">+91 88866 04660</a></div></div>
-    <header className="sticky top-0 z-20 border-b border-[#173d34]/10 bg-[#f8f6ef]/95 backdrop-blur"><nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4"><Link to="/" className="font-serif text-xl text-[#173d34]">ZAANYAN <span className="text-xs tracking-widest">TRAVELS</span></Link><div className="flex gap-4 text-sm"><Link to="/">Home</Link><Link to="/destinations" search={{ dest: "all" }}>Destinations</Link><Link to="/tours">Tours</Link><a href="mailto:info@zaanyantravels.com">Talk to us</a></div></nav></header>
+
+    <SiteHeader />
     <main id="main">
       <section className="relative isolate flex min-h-[300px] items-end overflow-hidden bg-[#173d34] text-white"><img src={tour.image} alt={`${tour.destination} scenery`} className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45"/><div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102c25]/90 to-transparent"/><div className="mx-auto w-full max-w-7xl px-5 py-12"><p className="mb-3 text-xs text-white/75"><Link to="/">Home</Link> / <Link to="/tours">Tours</Link> / {tour.destination}</p><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#f1d784]">{tour.destination} · {tour.style}</p><h1 className="mt-2 max-w-3xl font-serif text-4xl md:text-6xl">{tour.title}</h1><p className="mt-3 max-w-xl text-sm leading-6 text-white/80">{tour.summary}</p></div></section>
       <section className="mx-auto max-w-7xl px-5 pt-10"><div className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#316c5b]">A closer look</p><h2 className="mt-2 font-serif text-3xl text-[#173d34]">Photos from the journey</h2><p className="mt-2 text-sm text-[#6c746d]">A visual sampler of places and landscapes in this trip idea.</p></div><div className={`grid gap-3 ${gallery.length > 1 ? 'sm:grid-cols-2' : ''}`}>{gallery.slice(0, 2).map((src, index) => <img key={`${src}-${index}`} src={src} alt={`${tour.destination} gallery view ${index + 1}`} loading="lazy" className="aspect-[16/9] w-full rounded-sm object-cover" />)}</div></section>

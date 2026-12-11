@@ -1,0 +1,16 @@
+/* Additive WCAG AA corrections identified by the all-route contrast audit.
+   Keep the original design stylesheets intact; these only darken existing text colors. */
+:root {
+  --muted: #5f6a62;
+}
+
+/* The shared Tailwind gray utility is used on light catalog, itinerary, and checkout surfaces. */
+[class~="text-[#6c746d]"] {
+  color: #5f6a62 !important;
+}
+
+/* Contact form placeholders need stronger contrast against their white fields. */
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: #59645c;
+}

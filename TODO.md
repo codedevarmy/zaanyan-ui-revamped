@@ -14,9 +14,11 @@
 - [ ] Add a filterable traveller reviews and ratings section to tour detail pages with destination, experience-category and minimum-rating filters; show only genuine, authorized customer reviews and never fabricate testimonials or scores.
 
 - [x] Add New Zealand and Europe destinations and illustrative packages to the shared catalog; derive destination and tour filters, dynamic itinerary plans, and any published starting prices from that catalog without inventing unlisted rates.
-
 - [x] Add Asia and North America sample packages to the shared catalog; expose their destination filters and 2–5-day itinerary plans without publishing invented prices.
 - [x] Add a responsive destination-package detail photo gallery and preserve the verified-only customer-review section.
 - [x] Add destination-page filters for trip duration, published-price bands, quote-only packages, activity type, nights and city.
-
 - [x] Style the tour-detail ‘Browse more tour ideas’ navigation as a prominent, keyboard-focusable secondary CTA with visible hover and focus states.
+- [x] Finish the responsive Contact Us page route inspired by the supplied Zaanyan reference, with direct `mailto:info@zaanyantravels.com`, phone and WhatsApp contact options, accessible name/email/phone/destination/message fields, and frontend-only `mailto:` submission. Avoid unverified response-time or business-hour promises.
+- [x] Add one responsive, keyboard-operable shadcn/Base UI “Partner access” navbar dropdown linking “Agent Login” to `/login` and “Become a Partner” to `/b2b-partner`.
+- [ ] Finalize the `/login` page with the referenced partner welcome, benefits, email/username and password layout, account-recovery and signup paths; keep authentication unavailable and never transmit or store credentials unless a verified auth backend is configured.
+- [ ] Finalize the `/b2b-partner` page with partner benefits, eligibility, an enquiry form and the owner-confirmed ₹5,000/year membership and 13-month offer. Keep application handling frontend-only until a backend is configured; omit bank/UPI instructions, legal terms, activation/response promises and other unverified commercial claims.

@@ -2,6 +2,9 @@
 import type { ReactNode } from 'react'
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 import '../../styles.css'
+import '../recovered-design.css'
+import '../recovery-overrides.css'
+import '../color-contrast-fixes.css'
 
 export const Route = createRootRoute({
   head: () => ({

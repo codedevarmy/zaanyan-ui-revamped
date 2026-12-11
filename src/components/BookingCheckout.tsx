@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { SiteHeader } from '@/components/SiteHeader'
 import { Link } from '@tanstack/react-router'
 import { Card, CardContent } from '@/components/ui/card'
 import { tours } from '@/lib/tours'
@@ -57,8 +58,8 @@ export function BookingCheckout({ slug, initialDays }: { slug: string; initialDa
   }
 
   return <div className="min-h-screen bg-[#f8f6ef] text-[#202923]">
-    <div className="bg-[#173d34] px-5 py-2 text-[11px] uppercase tracking-wider text-white"><div className="mx-auto flex max-w-7xl justify-between"><span>Thoughtful journeys. Personal service.</span><a href="tel:+918886604660">+91 88866 04660</a></div></div>
-    <header className="border-b border-[#173d34]/10 bg-[#f8f6ef]"><nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4"><Link to="/" className="font-serif text-xl text-[#173d34]">ZAANYAN <span className="text-xs tracking-widest">TRAVELS</span></Link><div className="flex gap-4 text-sm"><Link to="/">Home</Link><Link to="/destinations" search={{ dest: 'all' }}>Destinations</Link><Link to="/tours">Tours</Link><a href="mailto:info@zaanyantravels.com">Talk to us</a></div></nav></header>
+
+    <SiteHeader />
     <main id="main" className="mx-auto grid max-w-7xl gap-10 px-5 py-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:py-16">
       <section>
         <p className="text-xs font-bold uppercase tracking-[.2em] text-[#316c5b]">Booking request · no payment</p>

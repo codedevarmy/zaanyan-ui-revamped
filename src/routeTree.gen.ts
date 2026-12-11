@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as B2bPartnerRouteImport } from './routes/b2b-partner'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations/index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations/$slug'
@@ -20,6 +23,21 @@ import { Route as ToursTashkentAmirsoyChimganCharvakRouteImport } from './routes
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const B2bPartnerRoute = B2bPartnerRouteImport.update({
+  id: '/b2b-partner',
+  path: '/b2b-partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
@@ -56,6 +74,9 @@ const ToursTashkentAmirsoyChimganCharvakRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/b2b-partner': typeof B2bPartnerRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
@@ -65,6 +86,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/b2b-partner': typeof B2bPartnerRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
@@ -75,6 +99,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/b2b-partner': typeof B2bPartnerRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
@@ -86,6 +113,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/b2b-partner'
+    | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/destinations/$slug'
     | '/tours/$slug'
@@ -95,6 +125,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/b2b-partner'
+    | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/destinations/$slug'
     | '/tours/$slug'
@@ -104,6 +137,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/b2b-partner'
+    | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/destinations/$slug'
     | '/tours/$slug'
@@ -114,6 +150,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  B2bPartnerRoute: typeof B2bPartnerRoute
+  ContactRoute: typeof ContactRoute
+  LoginRoute: typeof LoginRoute
   CheckoutSlugRoute: typeof CheckoutSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   ToursSlugRoute: typeof ToursSlugRoute
@@ -129,6 +168,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/b2b-partner': {
+      id: '/b2b-partner'
+      path: '/b2b-partner'
+      fullPath: '/b2b-partner'
+      preLoaderRoute: typeof B2bPartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout/$slug': {
@@ -178,6 +238,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  B2bPartnerRoute: B2bPartnerRoute,
+  ContactRoute: ContactRoute,
+  LoginRoute: LoginRoute,
   CheckoutSlugRoute: CheckoutSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   ToursSlugRoute: ToursSlugRoute,
